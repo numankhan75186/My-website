@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIET Student Feedback Portal | Noida Institute of Engineering and Technology</title>
+    <style>
+        :root {
+            --primary-navy: #002b5b;
+            --secondary-navy: #003865;
+            --accent-gold: #c59b27;
+            --accent-gold-light: #f7e7b4;
+            --accent-blue: #0d6efd;
+            --bg-light: #f4f7fb;
+            --card-bg: #ffffff;
+            --text-main: #212529;
+            --text-muted: #6c757d;
+            --border-color: #dee2e6;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Top Government / Accreditation Strip */
+        .top-strip {
+            background-color: #001f3f;
+            color: #ffffff;
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        /* Main Institutional Header */
+        header.college-header {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            color: #ffffff;
+            padding: 24px 20px;
+            border-bottom: 4px solid var(--accent-gold);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .college-emblem {
+            width: 85px;
+            height: 85px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .college-titles {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .college-titles h1 {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .college-titles h2 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--accent-gold-light);
+            margin-bottom: 4px;
+        }
+
+        .college-titles p {
+            font-size: 0.8rem;
+            color: #d1e7dd;
+        }
+
+        .project-badge-header {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: var(--radius-md);
+            padding: 10px 16px;
+            text-align: right;
+        }
+
+        .project-badge-header .badge-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .project-badge-header .badge-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Hero Banner */
+        .hero-section {
+            background: linear-gradient(rgba(0, 43, 91, 0.85), rgba(0, 56, 101, 0.92)), #002b5b;
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: #001f3f;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            line-height: 1.25;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: #e2e8f0;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: #001f3f;
+            box-shadow: 0 4px 12px rgba(197, 155, 39, 0.4);
+        }
+
+        .btn-gold:hover {
+            background-color: #dfb236;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-outline-white:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Pillars Section */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-heading h2 {
+            font-size: 1.8rem;
+            color: var(--primary-navy);
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .pillar-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            padding: 25px 20px;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--primary-navy);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-top-color: var(--accent-gold);
+        }
+
+        .pillar-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.15rem;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .pillar-card p {
+            font-size: 0.88rem;
+            color: #495057;
+            line-height: 1.5;
+        }
+
+        /* Group Project Overview */
+        .project-overview-box {
+            background: #ffffff;
+            border: 1px solid #c9d6df;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            margin-top: 50px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .project-overview-box {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-overview-box h3 {
+            color: var(--primary-navy);
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .project-overview-box p {
+            font-size: 0.92rem;
+            color: #495057;
+            margin-bottom: 10px;
+        }
+
+        .project-specs-list {
+            list-style: none;
+            font-size: 0.88rem;
+        }
+
+        .project-specs-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Footer */
+        footer.college-footer {
+            background-color: var(--primary-navy);
+            color: #ffffff;
+            padding: 40px 20px 20px 20px;
+            border-top: 4px solid var(--accent-gold);
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Strip -->
+    <div class="top-strip">
+        <div><strong>Noida Institute of Engineering and Technology (NIET)</strong> | Greater Noida, Delhi-NCR</div>
+        <div>College Group Project: <strong>Batch AI-B (Group B9) | Course: B.Tech CSE(AI)</strong></div>
+    </div>
+
+    <!-- College Header -->
+    <header class="college-header">
+        <div class="header-container">
+            <div class="college-emblem">
+                <svg viewBox="0 0 100 100" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="46" fill="#002b5b" stroke="#c59b27" stroke-width="4" />
+                    <polygon points="50,15 80,32 50,45 20,32" fill="#c59b27" />
+                    <polygon points="50,47 75,34 75,44 50,56 25,44 25,34" fill="#ffffff" />
+                    <path d="M47,58 L47,78 Q47,82 50,82 Q53,82 53,78 L53,58 Z" fill="#c59b27" />
+                </svg>
+            </div>
+            <div class="college-titles">
+                <h1>Noida Institute of Engineering and Technology</h1>
+                <h2>An Autonomous Institute | Approved by AICTE | Affiliated to AKTU, Lucknow</h2>
+                <p>Accredited by NAAC ('A' Grade) | NBA Accredited Programs | 19, Knowledge Park-II, Greater Noida</p>
+            </div>
+            <div class="project-badge-header">
+                <div class="badge-title">College Group Project</div>
+                <div class="badge-name">Batch: AI-B | Group: B9</div>
+                <div style="font-size: 0.75rem; color: #ced4da;">Course: B.Tech CSE(AI)</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-tag">Official Student Feedback Portal</div>
+            <h1 class="hero-title">Shaping Academic Excellence & Campus Life at NIET</h1>
+            <p class="hero-subtitle">
+                An institution-wide digital feedback portal created to evaluate academic delivery, laboratory infrastructure, campus facilities, and training & placement cells with complete transparency.
+            </p>
+            <div class="hero-buttons">
+                <a href="feedback.html" class="btn btn-gold">📝 Open Feedback Portal Form</a>
+                <a href="feedback.html#project-team" class="btn btn-outline-white">👥 View Project Team (Batch AI-B / Group B9)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation Pillars -->
+    <div class="container">
+        <div class="section-heading">
+            <h2>Core Evaluation Pillars</h2>
+            <p>Feedback covers five critical areas of academic and campus experience</p>
+        </div>
+
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-icon">📚</div>
+                <h3>1. Faculty & Curriculum</h3>
+                <p>Concept clarity, syllabus coverage, lecture punctuality, doubt clearance, and fair internal assessments.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">💻</div>
+                <h3>2. Labs & IT Infrastructure</h3>
+                <p>Computer specifications, licensed software, high-speed Wi-Fi connectivity, and smart classrooms.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">☕</div>
+                <h3>3. Canteen & Campus Living</h3>
+                <p>Cafeteria food hygiene, clean drinking water points, clean restrooms, medical care, and sports grounds.</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon">💼</div>
+                <h3>4. Training & Placement Cell</h3>
+                <p>Aptitude preparation, soft skills coaching, coding bootcamps, and mock placement interviews.</p>
+            </div>
+        </div>
+
+        <!-- Project Overview Box -->
+        <div class="project-overview-box">
+            <div>
+                <h3>🎓 About This College Group Project</h3>
+                <p>This web feedback portal was developed as an official group project by students of <strong>Batch AI-B (Group B9)</strong> under <strong>Course: B.Tech CSE(AI)</strong> at <strong>Noida Institute of Engineering and Technology (NIET)</strong>.<br><strong>Project Leader:</strong> Noman Khan | <strong>Team Members:</strong> Nilesh, Nitesh, Nishant, Nitin.</p>
+                <p>Designed using semantic HTML5, accessible table rating matrices, native validation rules, and self-contained styling. It runs natively in any standard web browser without requiring external server dependencies.</p>
+                <div style="margin-top: 20px;">
+                    <a href="feedback.html" class="btn btn-gold" style="padding: 10px 22px; font-size: 0.9rem;">Go to Feedback Form &rarr;</a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color:var(--primary-navy); margin-bottom: 10px; border-bottom: 2px solid var(--accent-gold); padding-bottom: 5px;">Project Summary</h4>
+                <ul class="project-specs-list">
+                    <li><strong>Institute:</strong> <span>NIET, Greater Noida</span></li>
+                    <li><strong>Course:</strong> <span>B.Tech CSE(AI)</span></li>
+                    <li><strong>Batch & Group:</strong> <span>Batch: AI-B | Group: B9</span></li>
+                    <li><strong>Project Leader:</strong> <span>Noman Khan (ERP: 0261CSAI263)</span></li>
+                    <li><strong>Team Members:</strong> <span>Nilesh (094), Nitesh (087), Nishant (276), Nitin (212)</span></li>
+                    <li><strong>Form File:</strong> <span><a href="feedback.html" style="color:var(--accent-blue); text-decoration:none;">feedback.html</a></span></li>
+                    <li><strong>Response File:</strong> <span><a href="thankyou.html" style="color:var(--accent-blue); text-decoration:none;">thankyou.html</a></span></li>
+                    <li><strong>Academic Year:</strong> <span>2026-2027</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- College Footer -->
+    <footer class="college-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Noida Institute of Engineering and Technology (NIET), Greater Noida. All Rights Reserved.</p>
+            <p style="margin-top: 6px; font-size: 0.8rem; color: #94a3b8;">Created as a College Group Project by <strong>Team Batch AI-B (Group B9)</strong> | Course: <strong>B.Tech CSE(AI)</strong> | Leader: <strong>Noman Khan</strong> | Members: <strong>Nilesh, Nitesh, Nishant, Nitin</strong>.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
